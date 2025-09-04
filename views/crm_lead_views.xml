@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_crm_lead_form_guard_inherit" model="ir.ui.view">
+    <field name="name">crm.lead.form.guard.inherit</field>
+    <field name="model">crm.lead</field>
+    <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="Controles de etapa">
+          <group>
+            <field name="last_stage_change" readonly="1"/>
+          </group>
+          <div class="oe_note">
+            <p>Para cambiar de etapa se requiere:</p>
+            <ul>
+              <li>Registrar al menos una <b>nota</b> reciente en el chatter.</li>
+              <li>Crear al menos una <b>actividad</b> con fecha de vencimiento.</li>
+              <li>Si la etapa destino es <i>Presupuesto enviado</i>, se garantiza una <b>cotización</b> en borrador.</li>
+            </ul>
+          </div>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>
